@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Математикалық есептер мен шешімдер</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" xintegrity="sha384-n8MVd4RsNIU07EWpWqzUgg-ytO87IPccsGr2UQ/FfbV7U2SORzV7+AhGjsvZAsc2" crossorigin="anonymous">
+    <script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" xintegrity="sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG+vnGctmUb0ZY0l8" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" xintegrity="sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05" crossorigin="anonymous"></script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .katex {
+            font-size: 1.1em;
+        }
+    </style>
+</head>
+<body class="bg-gray-100 text-gray-800">
+
+    <div class="container mx-auto px-4 py-8">
+        <header class="text-center mb-10">
+            <h1 class="text-4xl font-bold text-gray-900">Интеграл: Аудан және Көлем</h1>
+            <p class="text-lg text-gray-600 mt-2">Интерактивті есептер және олардың шешімдері</p>
+        </header>
+
+        <main id="problems-container" class="space-y-6">
+            <!-- Есептер осы жерге динамикалық түрде қосылады -->
+        </main>
+    </div>
+
+    <script>
+        const problems = [
+            {
+                id: 1,
+                question: `Мына қисықтармен шектелген фигураның ауданын табыңыз: $y=-x^2+3$ және $y=2$.`,
+                solution: `
+                    <p class="mb-2"><strong>1. Қисықтардың қиылысу нүктелерін табамыз:</strong></p>
+                    <p>Теңдеулерді бір-біріне теңестіреміз: $-x^2+3 = 2$.</p>
+                    <p>$1 = x^2 \\implies x = \\pm 1$. Интегралдау шектері -1 және 1.</p>
+                    <p class="mt-4 mb-2"><strong>2. Интегралды құрамыз:</strong></p>
+                    <p>Аудан $S$ жоғарғы қисықтан төменгі қисықты алып тастағанға тең.</p>
+                    <p>$S = \\int_{-1}^{1} ((-x^2+3) - 2) dx = \\int_{-1}^{1} (1-x^2) dx$</p>
+                    <p class="mt-4 mb-2"><strong>3. Интегралды есептейміз:</strong></p>
+                    <p>$S = [x - \\frac{x^3}{3}]_{-1}^{1}$</p>
+                    <p>$S = (1 - \\frac{1^3}{3}) - (-1 - \\frac{(-1)^3}{3}) = (\\frac{2}{3}) - (-1 + \\frac{1}{3}) = \\frac{2}{3} - (-\\frac{2}{3}) = \\frac{4}{3}$.</p>
+                    <p class="mt-4 font-bold text-green-600">Дұрыс жауап: B) $\\frac{4}{3}$ кв. бірлік.</p>
+                `
+            },
+            {
+                id: 2,
+                question: `Мына қисықтармен шектелген фигураның ауданын табыңыз: $y=6x$, $y=0$ $x \\in [1;2]$ үшін.`,
+                solution: `
+                    <p class="mb-2"><strong>1. Интегралды құрамыз:</strong></p>
+                    <p>Аудан $S$ дегеніміз $y=6x$ функциясының $x=1$-ден $x=2$-ге дейінгі интегралы.</p>
+                    <p>$S = \\int_{1}^{2} 6x \\, dx$</p>
+                    <p class="mt-4 mb-2"><strong>2. Интегралды есептейміз:</strong></p>
+                    <p>$S = [3x^2]_{1}^{2}$</p>
+                    <p>$S = 3(2^2) - 3(1^2) = 12 - 3 = 9$.</p>
+                    <p class="mt-4 font-bold text-green-600">Дұрыс жауап: B) 9</p>
+                `
+            },
+            {
+                id: 3,
+                question: `Мына қисықтармен шектелген фигураның ауданын табыңыз: $y=x^2+2$ және $y=4-x$.`,
+                solution: `
+                    <p class="mb-2"><strong>1. Қиылысу нүктелерін табамыз:</strong></p>
+                    <p>$x^2+2 = 4-x \\implies x^2+x-2 = 0$.</p>
+                    <p>Квадрат теңдеуді шешеміз: $(x+2)(x-1) = 0 \\implies x = -2, x = 1$.</p>
+                    <p class="mt-4 mb-2"><strong>2. Интегралды құрамыз:</strong></p>
+                    <p>$[-2, 1]$ аралығында $y=4-x$ түзуі $y=x^2+2$ параболасынан жоғары орналасқан.</p>
+                    <p>$S = \\int_{-2}^{1} ((4-x) - (x^2+2)) dx = \\int_{-2}^{1} (-x^2-x+2) dx$</p>
+                    <p class="mt-4 mb-2"><strong>3. Интегралды есептейміз:</strong></p>
+                    <p>$S = [-\\frac{x^3}{3} - \\frac{x^2}{2} + 2x]_{-2}^{1}$</p>
+                    <p>$S = (-\\frac{1}{3} - \\frac{1}{2} + 2) - (\\frac{8}{3} - 2 - 4) = \\frac{7}{6} - (-\\frac{10}{3}) = \\frac{27}{6} = 4.5$.</p>
+                    <p class="mt-4 font-bold text-green-600">Дұрыс жауап: C) 4,5</p>
+                `
+            },
+            {
+                id: 4,
+                question: `Мына қисықтармен шектелген фигураның ауданын табыңыз: $y=x^2-1$ және $y=3$.`,
+                solution: `
+                    <p class="mb-2"><strong>1. Қиылысу нүктелерін табамыз:</strong></p>
+                    <p>$x^2-1 = 3 \\implies x^2 = 4 \\implies x = \\pm 2$.</p>
+                    <p class="mt-4 mb-2"><strong>2. Интегралды құрамыз:</strong></p>
+                    <p>$S = \\int_{-2}^{2} (3 - (x^2-1)) dx = \\int_{-2}^{2} (4-x^2) dx$</p>
+                    <p class="mt-4 mb-2"><strong>3. Интегралды есептейміз:</strong></p>
+                    <p>$S = [4x - \\frac{x^3}{3}]_{-2}^{2}$</p>
+                    <p>$S = (8 - \\frac{8}{3}) - (-8 - (-\\frac{8}{3})) = 16 - \\frac{16}{3} = \\frac{32}{3}$.</p>
+                    <p class="mt-4 font-bold text-green-600">Дұрыс жауап: C) $\\frac{32}{3}$</p>
+                `
+            },
+            {
+                id: 5,
+                question: `Мына қисықтармен шектелген фигураның ауданын табыңыз: $y=4-x$, $y=3x$ және $x=0$.`,
+                solution: `
+                    <p class="mb-2"><strong>1. Қиылысу нүктесін табамыз:</strong></p>
+                    <p>$4-x = 3x \\implies 4x = 4 \\implies x = 1$. Интегралдау шектері 0 және 1.</p>
+                    <p class="mt-4 mb-2"><strong>2. Интегралды құрамыз:</strong></p>
+                    <p>$S = \\int_{0}^{1} (4-x - 3x) dx = \\int_{0}^{1} (4-4x) dx$</p>
+                    <p class="mt-4 mb-2"><strong>3. Интегралды есептейміз:</strong></p>
+                    <p>$S = [4x - 2x^2]_{0}^{1} = (4-2) - 0 = 2$.</p>
+                    <p class="mt-4 font-bold text-green-600">Дұрыс жауап: B) 2</p>
+                `
+            },
+            {
+                id: 6,
+                question: `Мына қисықтармен шектелген фигураның ауданын табыңыз: $y=x^2$ және $y=2-x$.`,
+                solution: `
+                    <p class="mb-2"><strong>1. Қиылысу нүктелерін табамыз:</strong></p>
+                    <p>$x^2 = 2-x \\implies x^2+x-2=0 \\implies (x+2)(x-1)=0 \\implies x=-2, x=1$.</p>
+                    <p class="mt-4 mb-2"><strong>2. Интегралды құрамыз:</strong></p>
+                    <p>$S = \\int_{-2}^{1} (2-x - x^2) dx$</p>
+                    <p class="mt-4 mb-2"><strong>3. Интегралды есептейміз:</strong></p>
+                    <p>$S = [2x - \\frac{x^2}{2} - \\frac{x^3}{3}]_{-2}^{1}$</p>
+                    <p>$S = (2 - \\frac{1}{2} - \\frac{1}{3}) - (-4 - 2 - (-\\frac{8}{3})) = \\frac{7}{6} - (-6 + \\frac{8}{3}) = \\frac{7}{6} - (-\\frac{10}{3}) = \\frac{7}{6} + \\frac{20}{6} = \\frac{27}{6} = 4.5$.</p>
+                    <p class="mt-4 font-bold text-green-600">Дұрыс жауап: A) 4,5</p>
+                `
+            },
+            {
+                id: 7,
+                question: `$y=-x^2+2x+3$ функциясының графигімен және $O_x$ осімен шектелген фигураның ауданын табыңыз.`,
+                solution: `
+                    <p class="mb-2"><strong>1. $O_x$ осімен қиылысу нүктелерін табамыз:</strong></p>
+                    <p>$-x^2+2x+3 = 0 \\implies x^2-2x-3 = 0 \\implies (x-3)(x+1) = 0 \\implies x=3, x=-1$.</p>
+                    <p class="mt-4 mb-2"><strong>2. Интегралды құрамыз:</strong></p>
+                    <p>$S = \\int_{-1}^{3} (-x^2+2x+3) dx$</p>
+                    <p class="mt-4 mb-2"><strong>3. Интегралды есептейміз:</strong></p>
+                    <p>$S = [-\\frac{x^3}{3} + x^2 + 3x]_{-1}^{3}$</p>
+                    <p>$S = (-9+9+9) - (\\frac{1}{3}+1-3) = 9 - (-\\frac{5}{3}) = \\frac{32}{3}$.</p>
+                    <p class="mt-4 font-bold text-green-600">Дұрыс жауап: A) $\\frac{32}{3}$</p>
+                `
+            },
+             {
+                id: 8,
+                question: `Мына қисықтармен және абцисса осьімен шектелген фигура ауданын табыңыз: $y=x^2-x$.`,
+                solution: `
+                    <p class="mb-2"><strong>1. Қиылысу нүктелерін табамыз:</strong></p>
+                    <p>$x^2-x = 0 \\implies x(x-1) = 0 \\implies x=0, x=1$.</p>
+                    <p class="mt-4 mb-2"><strong>2. Интегралды құрамыз:</strong></p>
+                    <p>Фигура $O_x$ осінен төмен орналасқан, сондықтан интегралдың абсолют мәнін аламыз.</p>
+                    <p>$S = |\\int_{0}^{1} (x^2-x) dx| = |[\\frac{x^3}{3} - \\frac{x^2}{2}]_{0}^{1}| = |\\frac{1}{3} - \\frac{1}{2}| = |-\\frac{1}{6}| = \\frac{1}{6}$.</p>
+                    <p class="mt-4 font-bold text-red-600">Апелляциялық сұрақ: Есептелген жауап $\\frac{1}{6}$ нұсқаларда жоқ.</p>
+                `
+            },
+            {
+                id: 9,
+                question: `Мына қисықтармен шектелген фигураның ауданын табыңыз: $y=x^2-4x+3$ және $y=x-3$.`,
+                solution: `
+                    <p class="mb-2"><strong>1. Қиылысу нүктелерін табамыз:</strong></p>
+                    <p>$x^2-4x+3 = x-3 \\implies x^2-5x+6=0 \\implies (x-2)(x-3)=0 \\implies x=2, x=3$.</p>
+                    <p class="mt-4 mb-2"><strong>2. Интегралды құрамыз:</strong></p>
+                    <p>$S = \\int_{2}^{3} ((x-3) - (x^2-4x+3)) dx = \\int_{2}^{3} (-x^2+5x-6) dx$</p>
+                    <p class="mt-4 mb-2"><strong>3. Интегралды есептейміз:</strong></p>
+                    <p>$S = [-\\frac{x^3}{3} + \\frac{5x^2}{2} - 6x]_{2}^{3}$</p>
+                    <p>$S = (-9 + \\frac{45}{2} - 18) - (-\\frac{8}{3} + 10 - 12) = -\\frac{9}{2} - (-\\frac{14}{3}) = \\frac{1}{6}$.</p>
+                    <p class="mt-4 font-bold text-green-600">Дұрыс жауап: D) $\\frac{1}{6}$</p>
+                `
+            },
+            {
+                id: 10,
+                question: `Мына қисықтармен шектелген фигураның ауданын табыңыз: $y=2x^2$, $y=0$, $x=2$.`,
+                solution: `
+                    <p class="mb-2"><strong>1. Интегралды құрамыз:</strong></p>
+                    <p>$S = \\int_{0}^{2} 2x^2 dx$</p>
+                    <p class="mt-4 mb-2"><strong>2. Интегралды есептейміз:</strong></p>
+                    <p>$S = [\\frac{2x^3}{3}]_{0}^{2} = \\frac{16}{3}$.</p>
+                    <p class="mt-4 font-bold text-green-600">Дұрыс жауап: D) $\\frac{16}{3}$</p>
+                `
+            },
+            {
+                id: 11,
+                question: `Мына қисықтармен шектелген фигураның ауданын табыңыз: $y=x^2$ және $y=x^3$.`,
+                solution: `
+                    <p class="mb-2"><strong>1. Қиылысу нүктелерін табамыз:</strong></p>
+                    <p>$x^3 = x^2 \\implies x^2(x-1)=0 \\implies x=0, x=1$.</p>
+                    <p class="mt-4 mb-2"><strong>2. Интегралды құрамыз:</strong></p>
+                    <p>$S = \\int_{0}^{1} (x^2 - x^3) dx$</p>
+                    <p class="mt-4 mb-2"><strong>3. Интегралды есептейміз:</strong></p>
+                    <p>$S = [\\frac{x^3}{3} - \\frac{x^4}{4}]_{0}^{1} = \\frac{1}{3} - \\frac{1}{4} = \\frac{1}{12}$.</p>
+                    <p class="mt-4 font-bold text-green-600">Дұрыс жауап: C) $\\frac{1}{12}$</p>
+                `
+            },
+            {
+                id: 12,
+                question: `Мына қисықтармен шектелген фигураның ауданын табыңыз: $y=\\frac{4}{x}$, $y=x$ және $x=4$.`,
+                solution: `
+                    <p class="mb-2"><strong>1. Қиылысу нүктесін табамыз:</strong></p>
+                    <p>$\\frac{4}{x} = x \\implies x^2=4 \\implies x=2$.</p>
+                    <p class="mt-4 mb-2"><strong>2. Интегралды құрамыз:</strong></p>
+                    <p>$[2, 4]$ аралығында $y=x$ түзуі $y=4/x$ қисығынан жоғары орналасқан.</p>
+                    <p>$S = \\int_2^4 (x - \\frac{4}{x}) dx$</p>
+                    <p class="mt-4 mb-2"><strong>3. Интегралды есептейміз:</strong></p>
+                    <p>$S = [\\frac{x^2}{2} - 4\\ln|x|]_2^4 = (8 - 4\\ln 4) - (2 - 4\\ln 2) = 6 - 8\\ln 2 + 4\\ln 2 = 6 - 4\\ln 2$.</p>
+                    <p class="mt-4 font-bold text-green-600">Дұрыс жауап: C) $6 - 4\\ln 2$</p>
+                `
+            },
+            {
+                id: 13,
+                question: `Мына қисықтармен шектелген фигураның ауданын табыңыз: $y=\\frac{9}{x}$ және $y=10-x$.`,
+                solution: `
+                    <p class="mb-2"><strong>1. Қиылысу нүктелерін табамыз:</strong></p>
+                    <p>$\\frac{9}{x} = 10-x \\implies x^2-10x+9=0 \\implies (x-1)(x-9)=0 \\implies x=1, x=9$.</p>
+                    <p class="mt-4 mb-2"><strong>2. Интегралды құрамыз:</strong></p>
+                    <p>$S = \\int_{1}^{9} (10-x - \\frac{9}{x}) dx$</p>
+                    <p class="mt-4 mb-2"><strong>3. Интегралды есептейміз:</strong></p>
+                    <p>$S = [10x - \\frac{x^2}{2} - 9\\ln|x|]_{1}^{9}$</p>
+                    <p>$S = (90 - \\frac{81}{2} - 9\\ln 9) - (10 - \\frac{1}{2}) = 49.5 - 18\\ln 3 - 9.5 = 40 - 18\\ln 3$.</p>
+                    <p class="mt-4 font-bold text-red-600">Апелляциялық сұрақ: Есептелген жауап $40 - 18\\ln 3$ нұсқаларда жоқ.</p>
+                `
+            },
+             {
+                id: 14,
+                question: `Мына қисықтармен шектелген фигураның ауданын табыңыз: $y=\\frac{1}{x+1}$, $y=0$, $x=0$, $x=3$.`,
+                solution: `
+                    <p class="mb-2"><strong>1. Интегралды құрамыз:</strong></p>
+                    <p>$S = \\int_{0}^{3} \\frac{1}{x+1} dx$</p>
+                    <p class="mt-4 mb-2"><strong>2. Интегралды есептейміз:</strong></p>
+                    <p>$S = [\\ln|x+1|]_{0}^{3} = \\ln(4) - \\ln(1) = \\ln(4)$.</p>
+                    <p class="mt-4 font-bold text-green-600">Дұрыс жауап: C) $\\ln 4$</p>
+                `
+            },
+            {
+                id: 15,
+                question: `Мына қисықтармен шектелген фигураның ауданын табыңыз: $xy=5$ және $x=6-y$.`,
+                solution: `
+                    <p class="mb-2"><strong>1. Қиылысу нүктелерін табамыз (y бойынша):</strong></p>
+                    <p>$(6-y)y=5 \\implies y^2-6y+5=0 \\implies (y-1)(y-5)=0 \\implies y=1, y=5$.</p>
+                    <p class="mt-4 mb-2"><strong>2. Интегралды y бойынша құрамыз:</strong></p>
+                    <p>$x=6-y$ және $x=5/y$. $[1, 5]$ аралығында $6-y \\ge 5/y$.</p>
+                    <p>$S = \\int_{1}^{5} (6-y - \\frac{5}{y}) dy$</p>
+                    <p class="mt-4 mb-2"><strong>3. Интегралды есептейміз:</strong></p>
+                    <p>$S = [6y - \\frac{y^2}{2} - 5\\ln|y|]_{1}^{5} = (30 - 12.5 - 5\\ln 5) - (6 - 0.5) = 12 - 5\\ln 5$.</p>
+                    <p class="mt-4 font-bold text-green-600">Дұрыс жауап: B) $12 - 5\\ln 5$</p>
+                `
+            },
+            {
+                id: 16,
+                question: `Мына қисықтармен шектелген фигураның ауданын табыңыз: $y=\\frac{1}{x}$, $y=x$ және $x=e$.`,
+                solution: `
+                    <p class="mb-2"><strong>1. Қиылысу нүктесін табамыз:</strong></p>
+                    <p>$x = \\frac{1}{x} \\implies x^2=1 \\implies x=1$.</p>
+                    <p class="mt-4 mb-2"><strong>2. Интегралды құрамыз:</strong></p>
+                    <p>$S = \\int_{1}^{e} (x - \\frac{1}{x}) dx$</p>
+                    <p class="mt-4 mb-2"><strong>3. Интегралды есептейміз:</strong></p>
+                    <p>$S = [\\frac{x^2}{2} - \\ln|x|]_{1}^{e} = (\\frac{e^2}{2} - 1) - (\\frac{1}{2} - 0) = \\frac{e^2}{2} - 1.5$.</p>
+                    <p class="mt-4 font-bold text-green-600">Дұрыс жауап: A) $\\frac{e^2}{2} - 1,5$</p>
+                `
+            },
+            {
+                id: 17,
+                question: `Мына қисықтармен шектелген фигураның ауданын табыңыз: $xy=7$, $y=0$, $x=4$, $x=12$.`,
+                solution: `
+                    <p class="mb-2"><strong>1. Интегралды құрамыз:</strong></p>
+                    <p>$S = \\int_{4}^{12} \\frac{7}{x} dx$</p>
+                    <p class="mt-4 mb-2"><strong>2. Интегралды есептейміз:</strong></p>
+                    <p>$S = [7\\ln|x|]_{4}^{12} = 7(\\ln(12) - \\ln(4)) = 7\\ln(\\frac{12}{4}) = 7\\ln(3)$.</p>
+                    <p class="mt-4 font-bold text-green-600">Дұрыс жауап: C) $7 \\ln 3$</p>
+                `
+            },
+            {
+                id: 18,
+                question: `Мына қисықтармен шектелген фигураның ауданын табыңыз: $y=\\frac{1}{(x+1)^2}$, $y=0$, $x=1$, $x=2$.`,
+                solution: `
+                    <p class="mb-2"><strong>1. Интегралды құрамыз:</strong></p>
+                    <p>$S = \\int_{1}^{2} \\frac{1}{(x+1)^2} dx$</p>
+                    <p class="mt-4 mb-2"><strong>2. Интегралды есептейміз:</strong></p>
+                    <p>$S = [-\\frac{1}{x+1}]_{1}^{2} = (-\\frac{1}{3}) - (-\\frac{1}{2}) = \\frac{1}{6}$.</p>
+                    <p class="mt-4 font-bold text-green-600">Дұрыс жауап: A) $\\frac{1}{6}$ кв. бірлік</p>
+                `
+            },
+            {
+                id: 19,
+                question: `Мына қисықтармен шектелген фигураның ауданын табыңыз: $y=\\frac{4}{x^2}$ және $y=-3x+7$.`,
+                solution: `
+                    <p class="mb-2"><strong>1. Қиылысу нүктелерін табамыз:</strong></p>
+                    <p>$\\frac{4}{x^2} = -3x+7 \\implies 3x^3-7x^2+4=0$. Теңдеудің түбірлері $x=1$ және $x=2$.</p>
+                    <p class="mt-4 mb-2"><strong>2. Интегралды құрамыз:</strong></p>
+                    <p>$S = \\int_{1}^{2} (-3x+7 - \\frac{4}{x^2}) dx$</p>
+                    <p class="mt-4 mb-2"><strong>3. Интегралды есептейміз:</strong></p>
+                    <p>$S = [-\\frac{3x^2}{2} + 7x + \\frac{4}{x}]_{1}^{2} = (-6+14+2) - (-1.5+7+4) = 10 - 9.5 = 0.5$.</p>
+                    <p class="mt-4 font-bold text-green-600">Дұрыс жауап: C) 0,5</p>
+                `
+            },
+            {
+                id: 20,
+                question: `Мына қисықтармен шектелген фигураның ауданын табыңыз: $y=2\\cos x$, $y=1$ $x\\in[0;\\pi]$ үшін.`,
+                solution: `
+                    <p class="mb-2"><strong>1. Фигураның ауданын есептеу:</strong></p>
+                    <p>Берілген $[0, \\pi]$ аралығында қисықтар $x=\\pi/3$ нүктесінде қиылысады. Ауданды екі бөлікке бөліп есептейміз:</p>
+                    <p>$S = \\int_{0}^{\\pi/3} (2\\cos x - 1) dx + \\int_{\\pi/3}^{\\pi} (1 - 2\\cos x) dx$</p>
+                    <p class="mt-4 mb-2"><strong>2. Интегралдарды есептейміз:</strong></p>
+                    <p>Бірінші бөлік: $[2\\sin x - x]_{0}^{\\pi/3} = (2\\frac{\\sqrt{3}}{2} - \\frac{\\pi}{3}) - 0 = \\sqrt{3} - \\frac{\\pi}{3}$.</p>
+                    <p>Екінші бөлік: $[x - 2\\sin x]_{\\pi/3}^{\\pi} = (\\pi - 0) - (\\frac{\\pi}{3} - 2\\frac{\\sqrt{3}}{2}) = \\frac{2\\pi}{3} + \\sqrt{3}$.</p>
+                    <p>Жалпы аудан: $S = (\\sqrt{3} - \\frac{\\pi}{3}) + (\\frac{2\\pi}{3} + \\sqrt{3}) = 2\\sqrt{3} + \\frac{\\pi}{3}$.</p>
+                    <p class="mt-4 font-bold text-green-600">Дұрыс жауап: A) $\\frac{\\pi}{3}+2\\sqrt{3}$</p>
+                `
+            },
+            {
+                id: 21,
+                question: `Мына қисықтармен шектелген фигураның ауданын табыңыз: $y=\\sqrt{x}$, $y=6-x$ және $y=0$.`,
+                solution: `
+                    <p class="mb-2"><strong>1. Қиылысу нүктесін табамыз:</strong></p>
+                    <p>$\\sqrt{x} = 6-x \\implies x=(6-x)^2 \\implies x^2-13x+36=0 \\implies (x-4)(x-9)=0$. $x=4$ жарамды түбір.</p>
+                    <p class="mt-4 mb-2"><strong>2. Интегралды екіге бөліп құрамыз:</strong></p>
+                    <p>$S = \\int_{0}^{4} \\sqrt{x} dx + \\int_{4}^{6} (6-x) dx$</p>
+                    <p class="mt-4 mb-2"><strong>3. Интегралдарды есептейміз:</strong></p>
+                    <p>$\\int_{0}^{4} \\sqrt{x} dx = [\\frac{2}{3}x^{3/2}]_{0}^{4} = \\frac{16}{3}$.</p>
+                    <p>$\\int_{4}^{6} (6-x) dx = [6x - \\frac{x^2}{2}]_{4}^{6} = (36-18) - (24-8) = 2$.</p>
+                    <p>$S = \\frac{16}{3} + 2 = \\frac{22}{3} = 7\\frac{1}{3}$.</p>
+                    <p class="mt-4 font-bold text-green-600">Дұрыс жауап: C) $7\\frac{1}{3}$</p>
+                `
+            },
+            {
+                id: 22,
+                question: `Мына қисықтармен шектелген фигураның ауданын табыңыз: $y=\\sqrt{x}$, $y=\\sqrt{4-3x}$ және $y=0$.`,
+                solution: `
+                    <p class="mb-2"><strong>1. Қиылысу нүктесін табамыз:</strong></p>
+                    <p>$\\sqrt{x} = \\sqrt{4-3x} \\implies x=4-3x \\implies 4x=4 \\implies x=1$.</p>
+                    <p class="mt-4 mb-2"><strong>2. Интегралды екіге бөліп құрамыз:</strong></p>
+                    <p>$S = \\int_{0}^{1} \\sqrt{x} dx + \\int_{1}^{4/3} \\sqrt{4-3x} dx$</p>
+                    <p class="mt-4 mb-2"><strong>3. Интегралдарды есептейміз:</strong></p>
+                    <p>$\\int_{0}^{1} \\sqrt{x} dx = [\\frac{2}{3}x^{3/2}]_{0}^{1} = \\frac{2}{3}$.</p>
+                    <p>$\\int_{1}^{4/3} \\sqrt{4-3x} dx = [-\\frac{2}{9}(4-3x)^{3/2}]_{1}^{4/3} = 0 - (-\\frac{2}{9}) = \\frac{2}{9}$.</p>
+                    <p>$S = \\frac{2}{3} + \\frac{2}{9} = \\frac{8}{9}$.</p>
+                    <p class="mt-4 font-bold text-green-600">Дұрыс жауап: A) $\\frac{8}{9}$</p>
+                `
+            },
+            {
+                id: 23,
+                question: `Мына қисықтармен шектелген фигураның ауданын табыңыз: $y=2\\sqrt{x}$, $y=3-x$ және $y=0$.`,
+                solution: `
+                    <p class="mb-2"><strong>1. Қиылысу нүктесін табамыз:</strong></p>
+                    <p>$2\\sqrt{x} = 3-x \\implies 4x = (3-x)^2 \\implies x^2-10x+9=0 \\implies (x-1)(x-9)=0$. $x=1$ жарамды түбір.</p>
+                    <p class="mt-4 mb-2"><strong>2. Интегралды екіге бөліп құрамыз:</strong></p>
+                    <p>$S = \\int_{0}^{1} 2\\sqrt{x} dx + \\int_{1}^{3} (3-x) dx$</p>
+                    <p class="mt-4 mb-2"><strong>3. Интегралдарды есептейміз:</strong></p>
+                    <p>$\\int_{0}^{1} 2\\sqrt{x} dx = [\\frac{4}{3}x^{3/2}]_{0}^{1} = \\frac{4}{3}$.</p>
+                    <p>$\\int_{1}^{3} (3-x) dx = [3x - \\frac{x^2}{2}]_{1}^{3} = (9-4.5) - (3-0.5) = 2$.</p>
+                    <p>$S = \\frac{4}{3} + 2 = \\frac{10}{3}$.</p>
+                    <p class="mt-4 font-bold text-green-600">Дұрыс жауап: C) $\\frac{10}{3}$</p>
+                `
+            },
+            {
+                id: 24,
+                question: `Мына қисықтармен шектелген фигураның ауданын табыңыз: $y=\\frac{1}{x}$, $y=x$, $x=3$ және $y=0$ ($x \\ge 0$).`,
+                solution: `
+                    <p class="mb-2"><strong>1. Фигураны талдаймыз:</strong></p>
+                    <p>$y=x$ және $y=1/x$ қисықтары $x=1$ нүктесінде қиылысады. Аудан екі бөліктен тұрады.</p>
+                    <p class="mt-4 mb-2"><strong>2. Интегралдарды құрамыз:</strong></p>
+                    <p>$S = \\int_{0}^{1} x dx + \\int_{1}^{3} \\frac{1}{x} dx$</p>
+                    <p class="mt-4 mb-2"><strong>3. Интегралдарды есептейміз:</strong></p>
+                    <p>$S = [\\frac{x^2}{2}]_{0}^{1} + [\\ln|x|]_{1}^{3} = \\frac{1}{2} + \\ln 3$.</p>
+                    <p class="mt-4 font-bold text-green-600">Дұрыс жауап: A) $\\frac{1}{2} + \\ln 3$</p>
+                `
+            },
+            {
+                id: 25,
+                question: `Мына қисықтармен шектелген фигураның ауданын табыңыз: $y=-2+|x|$ және $y=-x^2$.`,
+                solution: `
+                    <p class="mb-2"><strong>1. Симметрияны қолданамыз:</strong></p>
+                    <p>Функциялар жұп болғандықтан, $x \\ge 0$ үшін ауданды тауып, 2-ге көбейтеміз. $x \\ge 0$ үшін $y=x-2$.</p>
+                    <p class="mt-4 mb-2"><strong>2. Қиылысу нүктесін табамыз ($x \\ge 0$):</strong></p>
+                    <p>$x-2 = -x^2 \\implies x^2+x-2=0 \\implies x=1$.</p>
+                    <p class="mt-4 mb-2"><strong>3. Интегралды құрамыз:</strong></p>
+                    <p>$S = 2 \\int_{0}^{1} (-x^2 - (x-2)) dx = 2 \\int_{0}^{1} (-x^2-x+2) dx$</p>
+                    <p class="mt-4 mb-2"><strong>4. Интегралды есептейміз:</strong></p>
+                    <p>$S = 2 [-\\frac{x^3}{3} - \\frac{x^2}{2} + 2x]_{0}^{1} = 2(-\\frac{1}{3} - \\frac{1}{2} + 2) = 2(\\frac{7}{6}) = \\frac{7}{3}$.</p>
+                    <p class="mt-4 font-bold text-green-600">Дұрыс жауап: B) $\\frac{7}{3}$</p>
+                `
+            },
+            {
+                id: 26,
+                question: `$a > 0$ қандай мәнінде $y=2x+2$, $y=0$, $x=0$ және $x=a$ сызықтарымен шектелген фигураның ауданы 4-ке тең болады?`,
+                solution: `
+                    <p class="mb-2"><strong>1. Аудан үшін интегралды құрамыз:</strong></p>
+                    <p>$\\int_{0}^{a} (2x+2) dx = 4$.</p>
+                    <p class="mt-4 mb-2"><strong>2. Интегралды есептейміз:</strong></p>
+                    <p>$[x^2+2x]_{0}^{a} = a^2+2a$.</p>
+                    <p class="mt-4 mb-2"><strong>3. $a$ үшін теңдеуді шешеміз:</strong></p>
+                    <p>$a^2+2a = 4 \\implies a^2+2a-4=0$.</p>
+                    <p>$a = \\frac{-2 + \\sqrt{4-4(1)(-4)}}{2} = \\frac{-2 + \\sqrt{20}}{2} = -1 + \\sqrt{5}$.</p>
+                    <p class="mt-4 font-bold text-green-600">Дұрыс жауап: A) $\\sqrt{5}-1$</p>
+                `
+            },
+            {
+                id: 27,
+                question: `$y=x^2-4x+9$ функциясының графигіне, осы функцияға $x_0=3$ нүктесінде жүргізілген жанамамен және ордината осімен шектелген фигураның ауданын табыңыз.`,
+                solution: `
+                    <p class="mb-2"><strong>1. Жанаманың теңдеуін табамыз:</strong></p>
+                    <p>$y(3) = 9 - 12 + 9 = 6$. Жанасу нүктесі $(3,6)$.</p>
+                    <p>Туынды: $y' = 2x-4$. $x_0=3$ нүктесіндегі көлбеулік: $m = y'(3) = 2$.</p>
+                    <p>Жанама теңдеуі: $y-6 = 2(x-3) \\implies y = 2x$.</p>
+                    <p class="mt-4 mb-2"><strong>2. Интегралды құрамыз:</strong></p>
+                    <p>$S = \\int_{0}^{3} ((x^2-4x+9) - 2x) dx = \\int_{0}^{3} (x-3)^2 dx$.</p>
+                    <p class="mt-4 mb-2"><strong>3. Интегралды есептейміз:</strong></p>
+                    <p>$S = [\\frac{(x-3)^3}{3}]_{0}^{3} = 0 - \\frac{(-3)^3}{3} = 9$.</p>
+                    <p class="mt-4 font-bold text-green-600">Дұрыс жауап: C) 9</p>
+                `
+            },
+            { 
+                id: 28, 
+                question: `Боялған бөліктің ауданын табыңыз.`, 
+                solution: `
+                    <p class="mb-2"><strong>Шешуі:</strong></p>
+                    <p>Суреттегі боялған аймақ - трапеция. Ол $x=1$, $x=3$ түзулерімен, $y=0$ осімен және $y=4-x$ түзуімен шектелген.</p>
+                    <p>Трапецияның табандары $x=1$ және $x=3$ нүктелеріндегі $y$ мәндеріне тең:</p>
+                    <p>$y(1) = 4-1 = 3$</p>
+                    <p>$y(3) = 4-3 = 1$</p>
+                    <p>Биіктігі $h = 3-1 = 2$.</p>
+                    <p>Трапеция ауданы: $S = \\frac{a+b}{2}h = \\frac{3+1}{2} \\cdot 2 = 4$.</p>
+                    <p class="mt-4 font-bold text-green-600">Дұрыс жауап: A) 4</p>
+                ` 
+            },
+            { 
+                id: 29, 
+                question: `Боялған бөліктің ауданын табыңыз.`, 
+                solution: `
+                    <p class="mb-2"><strong>Шешуі:</strong></p>
+                    <p>Суреттегі боялған аймақ - үшбұрыш. Оның төбелері $(0,1)$, $(0,-2)$ және $(3,1)$ нүктелерінде орналасқан.</p>
+                    <p>Үшбұрыштың табаны $y$ осінде жатыр, ұзындығы $1 - (-2) = 3$.</p>
+                    <p>Биіктігі $x$ осі бойымен өлшенеді, $h = 3$.</p>
+                    <p>Үшбұрыш ауданы: $S = \\frac{1}{2} \\cdot \\text{табаны} \\cdot \\text{биіктігі} = \\frac{1}{2} \\cdot 3 \\cdot 3 = 4.5$.</p>
+                    <p class="mt-4 font-bold text-green-600">Дұрыс жауап: D) 4,5</p>
+                ` 
+            },
+            { 
+                id: 30, 
+                question: `Боялған бөліктің ауданын табыңыз.`, 
+                solution: `
+                    <p class="mb-2"><strong>Шешуі:</strong></p>
+                    <p>Боялған аймақ жоғарыдан $y=-x+4$ түзуімен, төменнен $y=x^2$ параболасымен, сол жақтан $y$ осімен ($x=0$) шектелген.</p>
+                    <p>Қиылысу нүктесін табудың қажеті жоқ, интегралдау шегі $x=0$-ден $x=2$-ге дейін.</p>
+                    <p>$S = \\int_0^2 (-x+4 - x^2) dx = [-\\frac{x^2}{2}+4x-\\frac{x^3}{3}]_0^2 = (-2+8-\\frac{8}{3}) - 0 = 6 - \\frac{8}{3} = \\frac{10}{3} = 3\\frac{1}{3}$.</p>
+                    <p class="mt-4 font-bold text-green-600">Дұрыс жауап: A) $3\\frac{1}{3}$</p>
+                ` 
+            },
+            { 
+                id: 31, 
+                question: `Боялған бөліктің ауданын табыңыз.`, 
+                solution: `
+                    <p class="mb-2"><strong>Шешуі:</strong></p>
+                    <p>Суреттегі боялған аймақ - трапеция. Түзу $(0,3)$ және $(6,0)$ нүктелері арқылы өтеді, теңдеуі $y=-0.5x+3$.</p>
+                    <p>Трапецияның табандары $x=1$ және $x=5$ нүктелеріндегі $y$ мәндеріне тең:</p>
+                    <p>$y(1) = -0.5(1)+3 = 2.5$</p>
+                    <p>$y(5) = -0.5(5)+3 = 0.5$</p>
+                    <p>Биіктігі $h = 5-1 = 4$.</p>
+                    <p>Трапеция ауданы: $S = \\frac{2.5+0.5}{2} \\cdot 4 = 6$.</p>
+                    <p class="mt-4 font-bold text-green-600">Дұрыс жауап: B) 6</p>
+                ` 
+            },
+            { 
+                id: 32, 
+                question: `Боялған бөліктің ауданын табыңыз.`, 
+                solution: `
+                    <p class="mb-2"><strong>Шешуі:</strong></p>
+                    <p>Боялған аймақ жоғарыдан $y=-x^2+4$ параболасымен, төменнен $y=-x+2$ түзуімен шектелген.</p>
+                    <p>Қиылысу нүктелері: $-x^2+4 = -x+2 \\implies x^2-x-2=0 \\implies (x-2)(x+1)=0$. Қиылысу $x=-1$ және $x=2$.</p>
+                    <p>Аудан: $S = \\int_{-1}^2 (-x^2+4 - (-x+2)) dx = \\int_{-1}^2 (-x^2+x+2) dx$.</p>
+                    <p>$S = [-\\frac{x^3}{3}+\\frac{x^2}{2}+2x]_{-1}^2 = (-\\frac{8}{3}+2+4) - (\\frac{1}{3}+\\frac{1}{2}-2) = \\frac{10}{3} - (-\\frac{7}{6}) = \\frac{27}{6} = 4.5$.</p>
+                    <p class="mt-4 font-bold text-green-600">Дұрыс жауап: B) 4,5</p>
+                ` 
+            },
+            { 
+                id: 33, 
+                question: `Боялған бөліктің ауданын табыңыз.`, 
+                solution: `
+                    <p class="mb-2"><strong>Шешуі:</strong></p>
+                    <p>Фигура $y$ осіне қатысты симметриялы. Оң жақтағы бөліктің ауданын тауып, 2-ге көбейтеміз.</p>
+                    <p>Оң жақта фигура $y=x^2$ және $y=-x+2$ сызықтарымен шектелген. Қиылысу нүктесі: $x^2=-x+2 \\implies x=1$.</p>
+                    <p>$\\frac{S}{2} = \\int_0^1 (-x+2 - x^2)dx = [-\\frac{x^2}{2}+2x-\\frac{x^3}{3}]_0^1 = -\\frac{1}{2}+2-\\frac{1}{3} = \\frac{7}{6}$.</p>
+                    <p>Толық аудан: $S = 2 \\cdot \\frac{7}{6} = \\frac{7}{3} = 2\\frac{1}{3}$.</p>
+                    <p class="mt-4 font-bold text-red-600">Апелляциялық сұрақ: Есептелген жауап $2\\frac{1}{3}$ нұсқаларда жоқ. Ең жақын жауап $2\\frac{1}{6}$.</p>
+                ` 
+            },
+            { 
+                id: 34, 
+                question: `Боялған бөліктің ауданын табыңыз.`, 
+                solution: `
+                    <p class="mb-2"><strong>Шешуі:</strong></p>
+                    <p>Аудан екі бөліктен тұрады. Бірінші бөлік $x=1$-ден $x=2$-ге дейін $y=x^2-2x+2$ параболасының астында.</p>
+                    <p>Екінші бөлік $x=2$-ден $x=4$-ке дейін $y=-x+4$ түзуінің астында.</p>
+                    <p>$S = \\int_1^2 (x^2-2x+2)dx + \\int_2^4 (-x+4)dx$.</p>
+                    <p>$\\int_1^2 (x^2-2x+2)dx = [\\frac{x^3}{3}-x^2+2x]_1^2 = (\\frac{8}{3}-4+4) - (\\frac{1}{3}-1+2) = \\frac{4}{3}$.</p>
+                    <p>$\\int_2^4 (-x+4)dx$ (үшбұрыш ауданы) = $\\frac{1}{2} \\cdot 2 \\cdot 2 = 2$.</p>
+                    <p>$S = \\frac{4}{3} + 2 = \\frac{10}{3} = 3\\frac{1}{3}$.</p>
+                    <p class="mt-4 font-bold text-green-600">Дұрыс жауап: A) $3\\frac{1}{3}$</p>
+                ` 
+            },
+            {
+                id: 35,
+                question: `Мына сызықтармен шектелген қисықты абцисса осінен айналдырғанда пайда болған дененің көлемін тап: $y=\\sqrt{x}$, $y=0$, $x=1$, $x=4$.`,
+                solution: `
+                    <p class="mb-2"><strong>1. Диск әдісінің формуласын қолданамыз:</strong></p>
+                    <p>$V = \\pi \\int_{a}^{b} [f(x)]^2 dx$.</p>
+                    <p class="mt-4 mb-2"><strong>2. Интегралды құрамыз:</strong></p>
+                    <p>$V = \\pi \\int_{1}^{4} (\\sqrt{x})^2 dx = \\pi \\int_{1}^{4} x dx$.</p>
+                    <p class="mt-4 mb-2"><strong>3. Интегралды есептейміз:</strong></p>
+                    <p>$V = \\pi [\\frac{x^2}{2}]_{1}^{4} = \\pi (\\frac{16}{2} - \\frac{1}{2}) = \\frac{15\\pi}{2}$.</p>
+                    <p class="mt-4 font-bold text-green-600">Дұрыс жауап: B) $\\frac{15\\pi}{2}$</p>
+                `
+            },
+            {
+                id: 36,
+                question: `Мына сызықтармен шектелген қисықты абцисса осінен айналдырғанда пайда болған дененің көлемін тап: $y=x+2$, $y=1$, $x=0$, $x=2$.`,
+                solution: `
+                    <p class="mb-2"><strong>1. Сақина әдісін қолданамыз:</strong></p>
+                    <p>$V = \\pi \\int_{a}^{b} (R(x)^2 - r(x)^2) dx$, мұндағы $R(x)=x+2$, $r(x)=1$.</p>
+                    <p class="mt-4 mb-2"><strong>2. Интегралды құрамыз:</strong></p>
+                    <p>$V = \\pi \\int_{0}^{2} ((x+2)^2 - 1^2) dx = \\pi \\int_{0}^{2} (x^2+4x+3) dx$.</p>
+                    <p class="mt-4 mb-2"><strong>3. Интегралды есептейміз:</strong></p>
+                    <p>$V = \\pi [\\frac{x^3}{3} + 2x^2 + 3x]_{0}^{2} = \\pi (\\frac{8}{3} + 8 + 6) = \\frac{50\\pi}{3}$.</p>
+                    <p class="mt-4 font-bold text-green-600">Дұрыс жауап: C) $\\frac{50\\pi}{3}$</p>
+                `
+            },
+             {
+                id: 37,
+                question: `$y=\\frac{1}{x}, y=x, y=0, x=\\frac{1}{2}, x=2$ сызықтарымен шектелген фигураны абцисса осінен айналдырғанда пайда болған дененің көлемін тап.`,
+                solution: `
+                    <p class="mb-2"><strong>1. Фигураны талдаймыз:</strong></p>
+                    <p>Айналатын фигура $y=0$ осімен шектелген. Қисықтар $x=1$ нүктесінде қиылысады. $[1/2, 1]$ аралығында жоғарғы шекара $y=x$, ал $[1, 2]$ аралығында жоғарғы шекара $y=1/x$.</p>
+                    <p class="mt-4 mb-2"><strong>2. Интегралдарды құрамыз:</strong></p>
+                    <p>$V = \\pi \\int_{1/2}^{1} x^2 dx + \\pi \\int_{1}^{2} (\\frac{1}{x})^2 dx$.</p>
+                    <p class="mt-4 mb-2"><strong>3. Интегралдарды есептейміз:</strong></p>
+                    <p>$V_1 = \\pi [\\frac{x^3}{3}]_{1/2}^{1} = \\pi(\\frac{1}{3} - \\frac{1}{24}) = \\frac{7\\pi}{24}$.</p>
+                    <p>$V_2 = \\pi [-\\frac{1}{x}]_{1}^{2} = \\pi(-\\frac{1}{2} - (-1)) = \\frac{\\pi}{2} = \\frac{12\\pi}{24}$.</p>
+                    <p>$V = V_1 + V_2 = \\frac{7\\pi}{24} + \\frac{12\\pi}{24} = \\frac{19\\pi}{24}$.</p>
+                    <p class="mt-4 font-bold text-green-600">Дұрыс жауап: A) $\\frac{19\\pi}{24}$</p>
+                `
+            },
+            {
+                id: 38,
+                question: `Мына сызықтармен шектелген қисықты абцисса осінен айналдырғанда пайда болған дененің көлемін тап: $y=1-x^2$, $y=0$.`,
+                solution: `
+                    <p class="mb-2"><strong>1. Интегралдау шектерін табамыз:</strong></p>
+                    <p>$1-x^2=0 \\implies x=\\pm 1$.</p>
+                    <p class="mt-4 mb-2"><strong>2. Интегралды құрамыз:</strong></p>
+                    <p>$V = \\pi \\int_{-1}^{1} (1-x^2)^2 dx = \\pi \\int_{-1}^{1} (1-2x^2+x^4) dx$.</p>
+                    <p class="mt-4 mb-2"><strong>3. Интегралды есептейміз:</strong></p>
+                    <p>$V = 2\\pi [x - \\frac{2x^3}{3} + \\frac{x^5}{5}]_{0}^{1} = 2\\pi (1 - \\frac{2}{3} + \\frac{1}{5}) = 2\\pi (\\frac{8}{15}) = \\frac{16\\pi}{15}$.</p>
+                    <p class="mt-4 font-bold text-green-600">Дұрыс жауап: A) $\\frac{16\\pi}{15}$</p>
+                `
+            },
+            {
+                id: 39,
+                question: `$y=\\frac{1}{x}$ қисығын $x\\in[2;3]$ аралығында абцисса осінен айналдырғанда пайда болған дененің көлемін тап.`,
+                solution: `
+                    <p class="mb-2"><strong>1. Интегралды құрамыз:</strong></p>
+                    <p>$V = \\pi \\int_{2}^{3} (\\frac{1}{x})^2 dx = \\pi \\int_{2}^{3} \\frac{1}{x^2} dx$.</p>
+                    <p class="mt-4 mb-2"><strong>2. Интегралды есептейміз:</strong></p>
+                    <p>$V = \\pi [-\\frac{1}{x}]_{2}^{3} = \\pi (-\\frac{1}{3} + \\frac{1}{2}) = \\frac{\\pi}{6}$.</p>
+                    <p class="mt-4 font-bold text-green-600">Дұрыс жауап: D) $\\frac{\\pi}{6}$</p>
+                `
+            },
+            {
+                id: 40,
+                question: `$y=\\cot x$ қисығын $x\\in[\\frac{\\pi}{6}; \\frac{\\pi}{2}]$ аралығында абцисса осінен айналдырғанда пайда болған дененің көлемін тап.`,
+                solution: `
+                    <p class="mb-2"><strong>1. Интегралды құрамыз:</strong></p>
+                    <p>$V = \\pi \\int_{\\pi/6}^{\\pi/2} \\cot^2 x dx$.</p>
+                    <p class="mt-4 mb-2"><strong>2. Тригонометриялық тепе-теңдікті қолданамыз:</strong></p>
+                    <p>$\\cot^2 x = \\csc^2 x - 1$.</p>
+                    <p>$V = \\pi \\int_{\\pi/6}^{\\pi/2} (\\csc^2 x - 1) dx$.</p>
+                    <p class="mt-4 mb-2"><strong>3. Интегралды есептейміз:</strong></p>
+                    <p>$V = \\pi [-\\cot x - x]_{\\pi/6}^{\\pi/2} = \\pi [(0 - \\frac{\\pi}{2}) - (-\\sqrt{3} - \\frac{\\pi}{6})] = \\pi (\\sqrt{3} - \\frac{\\pi}{3})$.</p>
+                    <p class="mt-4 font-bold text-red-600">Апелляциялық сұрақ: Есептелген жауап $\\pi(\\sqrt{3} - \\frac{\\pi}{3})$ нұсқаларда жоқ.</p>
+                `
+            }
+        ];
+
+        const problemsContainer = document.getElementById('problems-container');
+
+        problems.forEach(problem => {
+            const problemElement = document.createElement('div');
+            problemElement.className = 'bg-white rounded-lg shadow-md p-6 transition-shadow duration-300 hover:shadow-lg';
+            problemElement.innerHTML = `
+                <div class="flex justify-between items-start">
+                    <div>
+                        <h2 class="text-xl font-semibold mb-2 text-blue-700">Есеп ${problem.id}</h2>
+                        <div class="text-lg problem-question">${problem.question}</div>
+                    </div>
+                    <button class="toggle-solution-btn bg-blue-500 text-white py-2 px-4 rounded-md hover:bg-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-opacity-50 transition-colors duration-300 whitespace-nowrap">
+                        Шешімін көрсету
+                    </button>
+                </div>
+                <div class="solution-content mt-4 border-t border-gray-200 pt-4 text-gray-700 hidden">
+                    ${problem.solution}
+                </div>
+            `;
+            problemsContainer.appendChild(problemElement);
+        });
+
+        problemsContainer.addEventListener('click', function(e) {
+            if (e.target.classList.contains('toggle-solution-btn')) {
+                const button = e.target;
+                const solutionContent = button.parentElement.nextElementSibling;
+                const isHidden = solutionContent.classList.toggle('hidden');
+
+                if (isHidden) {
+                    button.textContent = 'Шешімін көрсету';
+                    button.classList.remove('bg-gray-500', 'hover:bg-gray-600');
+                    button.classList.add('bg-blue-500', 'hover:bg-blue-600');
+                } else {
+                    button.textContent = 'Шешімін жасыру';
+                    button.classList.remove('bg-blue-500', 'hover:bg-blue-600');
+                    button.classList.add('bg-gray-500', 'hover:bg-gray-600');
+                    // Render KaTeX for the revealed solution
+                     renderMathInElement(solutionContent, {
+                        delimiters: [
+                            {left: '$$', right: '$$', display: true},
+                            {left: '$', right: '$', display: false}
+                        ]
+                    });
+                }
+            }
+        });
+
+        document.addEventListener('DOMContentLoaded', function() {
+            renderMathInElement(document.body, {
+                delimiters: [
+                    {left: '$$', right: '$$', display: true},
+                    {left: '$', right: '$', display: false}
+                ]
+            });
+        });
+    </script>
+
+</body>
+</html>
+
